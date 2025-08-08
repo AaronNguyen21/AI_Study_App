@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Input Availability</title>
+    <link rel="stylesheet" href="static/css/style_1.css">
+</head>
+<body>
+  <div class="container">
+    <h1 style="text-align:center;">Input Your Daily Availability</h1>
+    <form action="/generate_schedule" method="POST">
+        <!-- Hidden fields to pass necessary data -->
+        <input type="hidden" name="recommended_hours" value="{{ recommended_hours }}">
+        <input type="hidden" name="num_days_total" value="{{ numDays }}">
+
+        <!-- Loop to generate input fields for each day -->
+        {% for i in range(numDays | int) %}
+        <div class="day-input">
+            <label for="day_{{ i }}_hours">Day {{ i + 1 }} Available Hours (e.g., 9,10,14,15):</label>
+            <input type="text" id="day_{{ i }}_hours" name="day_{{ i }}_hours"
+                   placeholder="Comma-separated hours (0-23)" required value="">
+        </div>
+        {% endfor %}
+        <button type="submit">Generate Study Schedule</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predicted Study Hours</title>
+    <style>
+        .student_info {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #f8f9fa; 
+            padding: 20px;
+            border-radius: 10px;
+            
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+         body {
+    background-image: url("{{ url_for('paml.static', filename='images/edu_studyplan.jpg') }}");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+        h2 {
+            color: #007BFF;
+        }
+        p {
+            font-size: 1.1em;
+            margin: 8px 0;
+        }
+        .pass { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            background-color: #007BFF;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background-color: #0056b3;
+        }
+
+         button {
+    background-color: #007BFF;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+button {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+    </style>
+</head>
+<body>
+    <div class="student_info">
+
+    <h2> Prediction Result</h2>
+    <p><strong>Student ID:</strong> {{ student_id }}</p>
+
+    {% for key, value in display_data.items() %}
+        <p><strong>{{ key }} :</strong> {{ value }}</p>
+    {% endfor %}
+    <br/>
+    <p><strong>Predicted Study Hours per Day:</strong> <span style="color:blue; font-size:20px;">{{ prediction | round(2) }} hours</span></p>
+
+    <br>
+    <a href="/">&#8656; Back to Form</a>
+    <br>
+
+<form action="{{ url_for('paml.create_plan') }}" method="POST">
+  <input type="hidden" name="student_id" value="{{ student_id }}">
+  <input type="hidden" name="prediction" value="{{ prediction }}">
+
+  <!-- Additional needed data -->
+  <input type="hidden" name="topic" value="{{ display_data['Topic'] }}">
+  <input type="hidden" name="days_left" value="{{ display_data['Days left for exam'] }}">
+  
+  <br>
+  <br>
+  <button type="submit" class="btn btn-success" style="background-color:darkorchid;">Create Study Plan</button>
+</form>
+
+</div>
+</body>
+</html>

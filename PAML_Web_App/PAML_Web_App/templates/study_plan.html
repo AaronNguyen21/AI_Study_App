@@ -1,0 +1,58 @@
+<html>
+    <head>
+        <style>
+             .student_info {
+            font-family: Arial, sans-serif;
+            max-width: max-content;
+            margin: 40px auto;
+            background-color: #f8f9fa; 
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+         body {
+    background-image: url("{{ url_for('paml.static', filename='images/edu_studyplan.jpg') }}");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+        h2 {
+            color: #007BFF;
+        }
+        p, pre {
+            font-size: 1.1em;
+            margin: 8px 0;
+        }
+        .pass { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            background-color: #007BFF;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background-color: #0056b3;
+        }
+        </style>
+    </head>
+    <body>
+    <div class="student_info">
+        <h2>Study Plan </h2>
+    <pre>{{ plan_text }}</pre>
+    <!-- {% if message != "error" %} -->
+    <input type="hidden" id="msgid" value="{{message}}">
+    <!-- {% endif %} -->
+    <a href="/">&#8656; Back to Form</a>
+    </div>
+    </body>
+</html>
+<script>
+   message = document.getElementById("msgid").value;
+   if(message != "error")
+    {alert(message);}
+
+</script>

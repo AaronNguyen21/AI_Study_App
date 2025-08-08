@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="static/css/style_1.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Planner</title>
+</head>
+<body>
+    <h1 style="text-align: center;">AI Study Planner</h1>
+    <div style="text-align: center;">
+        <div>
+            <h2>Calculate recommended study hours and generate personalized study schedule</h2>
+            <button onclick = "location.href = '{{url_for('ocl.index')}}'"></button>
+        </div>
+        <div>
+            <h2>Forecast upcoming exam result</h2>
+            <button onclick="location.href = '{{url_for('lstm.lstm_index')}}'"></button>
+        </div>
+        <div>
+            <h2>Recommend daily study hours and create study plan [ day and topic wise ] for upcoming exam</h2>
+            <button onclick="location.href = '{{url_for('paml.paml_index')}}'" ></button>
+        </div>
+        <div>
+            <h2>Academic Advisor Chat Bot</h2>
+            <button onclick="location.href = '{{url_for('chat.index')}}'" ></button>
+        </div>
+    </div>
+
+</body>
+</html>

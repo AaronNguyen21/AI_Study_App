@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_1.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Hours Calculator</title>
+    <style>
+    /* position the home button */
+    .home-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 4px;
+      background-color: #007BFF;
+      color: white;
+      cursor: pointer;
+    }
+    .home-btn:hover {
+      background-color: #0056b3;
+    }
+
+
+    p {
+      margin: 5px 0;
+    }
+    strong {
+      color: #333;
+    }
+
+    body {
+      padding-top: 50px;
+      position: relative; /* for the absolute button */
+    }
+  </style>
+</head>
+<body>
+      <!-- Home button -->
+  <button class="home-btn"
+          onclick="location.href='{{ url_for('home') }}'">
+    Home
+  </button>
+    <h1 style="text-align: center;">Study Hours Calculator</h1>
+    <div style="text-align: center;">
+    <form action="{{url_for('ocl.numStudyHours')}}" method="POST">
+        <div>
+            <h2>What is your goal grade?</h2>
+            <input type="number" id="targetGrade" name="target_grade" required min="0" max="100">
+        </div>
+        <div>
+            <h2>What grade did you receive on the previous exam?</h2>
+            <input type="number" id="previousGrade" name="previous_grade" required min="0" max="100">
+        </div>
+        <div>
+            <h2>How confident are you for this exam? (1-10)</h2>
+            <input type="number" id="confidence" name="confidence" required min="1" max="10">
+        </div>
+        <div>
+            <h2>What is the maximum amount of hours you would be willing to study?</h2>
+            <input type="number" id="maxHours" name="available_hours" required min="0">
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        .student_info {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #f8f9fa; 
+            padding: 20px;
+            border-radius: 10px;
+            
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+         body {
+            background-image: url("{{ url_for('static', filename='images/eduimage.jpg') }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        h2 {
+            color: #007BFF;
+        }
+        p {
+            font-size: 1.1em;
+            margin: 8px 0;
+        }
+        .pass { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            background-color: #007BFF;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="student_info">
+    <h2>Form Submitted Successfully!</h2>
+
+    {% for key, value in data.items() %}
+        <p><strong>{{ key }}:</strong> {{ value }}</p>
+    {% endfor %}
+    
+    <br/>
+    <p class="{{ 'pass' if prediction == 'PASS' else 'fail' }}">
+        Result Prediction: {{ prediction }}
+    </p>
+
+    <a href="/">&#8656; Back to Form</a></div>
+</body>
+</html>

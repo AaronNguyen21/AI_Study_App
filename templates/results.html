@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Study Hour Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_1.css') }}">
+    <style>
+    /* position the home button */
+    .home-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 4px;
+      background-color: #007BFF;
+      color: white;
+      cursor: pointer;
+    }
+    .home-btn:hover {
+      background-color: #0056b3;
+    }
+
+    p {
+      margin: 5px 0;
+    }
+    strong {
+      color: #333;
+    }
+    body {
+      padding-top: 50px;
+      position: relative; /* for the absolute button */
+    }
+  </style>
+</head>
+<body>
+      <!-- Home button -->
+  <button class="home-btn"
+          onclick="location.href='{{ url_for('home') }}'">
+    Home
+  </button>
+  <div class="container">
+    <h1 style="text-align: center;">Your Recommended Study Time</h1>
+
+      <div style="background-color: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); margin-bottom: 20px; text-align: center;">
+      <h2>Input Details:</h2>
+      <ul style="list-style: none; padding: 0; display: inline-block; text-align: left;">
+          <li>Previous Grade: <span class="highlight">{{ previous_grade }}</span></li>
+          <li>Confidence: <span class="highlight">{{ confidence }}</span></li>
+          <li>Target Grade: <span class="highlight">{{ target_grade }}</span></li>
+          <li>Max Available Hours: <span class="highlight">{{ available_hours }}</span></li>
+      </ul>
+      <h2>Recommended Study Hours:</h2>
+      <h1 class="highlight" style="font-size: 2em;">{{ recommended_hours }} hours</h1>
+    </div>
+
+    <div style="background-color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+      <h1 style="text-align: center;">Create a Study Schedule</h1>
+      <form action="{{url_for('ocl.inputAvailable')}}" method="POST" style="box-shadow: none; padding: 0;">
+        <div style="text-align: center;">
+            <h2>How many days would you like to study?</h2>
+            <input name="numDays" type="number" required max="20" min="0">
+            <input type="hidden" name="recommended_hours" value="{{ recommended_hours }}">
+            <button type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

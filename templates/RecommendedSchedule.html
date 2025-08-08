@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommended Study Schedule</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_1.css') }}">
+    <style>
+        /* Styles for the table to make it look nicer */
+        table {
+            width: 100%; /* Make table take full width of its container */
+            border-collapse: collapse; /* Collapse borders for a cleaner look */
+            margin-top: 20px; /* Space above the table */
+            margin-left: auto; /* Center the table horizontally */
+            margin-right: auto; /* Center the table horizontally */
+            background-color: white; /* White background for readability */
+            border-radius: 10px; /* Rounded corners for the table */
+            overflow: hidden; /* Ensures rounded corners apply to content if borders are inside */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for a polished look */
+        }
+        th, td {
+            border: 1px solid #ddd; /* Light grey borders for cells */
+            padding: 12px; /* Padding inside cells */
+            text-align: left; /* Align text to the left */
+        }
+        th {
+            background-color: #f2f2f2; /* Light grey background for table headers */
+            font-weight: bold; /* Bold text for headers */
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9; /* Slightly darker background for even rows */
+        }
+        tr:hover {
+            background-color: #f1f1f1; /* Highlight row on hover */
+        }
+          /* position the home button */
+    .home-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 4px;
+      background-color: #007BFF;
+      color: white;
+      cursor: pointer;
+    }
+    .home-btn:hover {
+      background-color: #0056b3;
+    }
+
+    p {
+      margin: 5px 0;
+    }
+    strong {
+      color: #333;
+    }
+    body {
+      padding-top: 50px;
+      position: relative; /* for the absolute button */
+    }
+    </style>
+</head>
+<body>
+      <!-- Home button -->
+  <button class="home-btn"
+          onclick="location.href='{{ url_for('home') }}'">
+    Home
+  </button>
+  <div class="container">
+    <h1 style="text-align: center;">Your Recommended Study Schedule</h1>
+      <div style="background-color: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+        {% if schedule_data %}
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Study Times (Hour: Duration)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for day_data in schedule_data %}
+            <tr>
+              <td>Day {{ day_data.day }}</td>
+              <td>
+                {% if day_data.times %}
+                  {% for time_slot in day_data.times %}
+                    {{ time_slot.hour }}: {{ "%.2f" | format(time_slot.duration) }}h{% if not loop.last %}, {% endif %}
+                  {% endfor %}
+                {% else %}
+                  No study time scheduled
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center;">No study schedule could be generated.</p>
+        {% endif %}
+      </div>
+  </div>
+</body>
+</html>
